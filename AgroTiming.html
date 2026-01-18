@@ -1,0 +1,63 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html><html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroTiming - Πώληση Προϊόντων</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f0f8ff; }
+  h1 { color: #2e8b57; text-align: center; }
+  select, table { width: 100%; margin: 10px 0; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #aaa; padding: 8px; text-align: center; }
+  th { background-color: #2e8b57; color: white; }
+  .bad { background-color: #ff9999; }
+  .medium { background-color: #ffff99; }
+  .good { background-color: #99ff99; }
+</style>
+</head>
+<body>
+<h1>AgroTiming - Πώληση Προϊόντων</h1>
+<label for="productSelect">Επιλέξτε Προϊόν:</label>
+<select id="productSelect"></select>
+<label for="categorySelect">Επιλέξτε Κατηγορία:</label>
+<select id="categorySelect">
+  <option>Βιολογικό</option>
+  <option>Συμβατικό</option>
+</select>
+<table id="productTable">
+  <thead>
+    <tr><th>Μήνας</th><th>Ένδειξη</th><th>Σύσταση</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<script>
+const data = [
+  // Σιτηρά
+  {product:'Σιτάρι', category:'Βιολογικό', month:'Σεπ–Οκτ', indicator:'bad', advice:'Όλοι πουλάνε – χαμηλή τιμή'},
+  {product:'Σιτάρι', category:'Βιολογικό', month:'Νοε–Δεκ', indicator:'medium', advice:'Παίζει η αγορά'},
+  {product:'Σιτάρι', category:'Βιολογικό', month:'Ιαν–Μαρ', indicator:'good', advice:'Καλύτερη περίοδος'},
+  {product:'Σιτάρι', category:'Βιολογικό', month:'Απρ–Αυγ', indicator:'medium', advice:'Εξαρτάται από διεθνή'},
+  {product:'Σιτάρι', category:'Συμβατικό', month:'Σεπ–Οκτ', indicator:'bad', advice:'Όλοι πουλάνε – χαμηλή τιμή'},
+  {product:'Σιτάρι', category:'Συμβατικό', month:'Νοε–Δεκ', indicator:'medium', advice:'Παίζει η αγορά'},
+  {product:'Σιτάρι', category:'Συμβατικό', month:'Ιαν–Μαρ', indicator:'good', advice:'Καλύτερη περίοδος'},
+  {product:'Σιτάρι', category:'Συμβατικό', month:'Απρ–Αυγ', indicator:'medium', advice:'Εξαρτάται από διεθνή'},
+  // Βαμβάκι
+  {product:'Βαμβάκι', category:'Βιολογικό', month:'Σεπ–Οκτ', indicator:'bad', advice:'Όλοι πουλάνε – χαμηλή τιμή'},
+  {product:'Βαμβάκι', category:'Βιολογικό', month:'Νοε–Δεκ', indicator:'medium', advice:'Παίζει η αγορά'},
+  {product:'Βαμβάκι', category:'Βιολογικό', month:'Ιαν–Μαρ', indicator:'good', advice:'Καλύτερη περίοδος'},
+  {product:'Βαμβάκι', category:'Βιολογικό', month:'Απρ–Αυγ', indicator:'medium', advice:'Εξαρτάται από διεθνή'},
+  {product:'Βαμβάκι', category:'Συμβατικό', month:'Σεπ–Οκτ', indicator:'bad', advice:'Όλοι πουλάνε – χαμηλή τιμή'},
+  {product:'Βαμβάκι', category:'Συμβατικό', month:'Νοε–Δεκ', indicator:'medium', advice:'Παίζει η αγορά'},
+  {product:'Βαμβάκι', category:'Συμβατικό', month:'Ιαν–Μαρ', indicator:'good', advice:'Καλύτερη περίοδος'},
+  {product:'Βαμβάκι', category:'Συμβατικό', month:'Απρ–Αυγ', indicator:'medium', advice:'Εξαρτάται από διεθνή'}
+  // Μπορούμε να συνεχίσουμε με όλα τα υπόλοιπα προϊόντα (κριθάρι, καλαμπόκι, ψυχανθή, λαχανικά, φρούτα, ελιές, κτλ.)
+];const productSelect = document.getElementById('productSelect'); const categorySelect = document.getElementById('categorySelect'); const tbody = document.querySelector('#productTable tbody');
+
+const products = [...new Set(data.map(d=>d.product))]; products.forEach(p => { let opt = document.createElement('option'); opt.value = p; opt.textContent = p; productSelect.appendChild(opt); });
+
+function updateTable(){ const selectedProduct = productSelect.value; const selectedCategory = categorySelect.value; tbody.innerHTML=''; data.filter(d => d.product===selectedProduct && d.category===selectedCategory) .forEach(d => { let tr = document.createElement('tr'); let tdMonth = document.createElement('td'); tdMonth.textContent=d.month; let tdIndicator = document.createElement('td'); tdIndicator.textContent=d.indicator==='bad'?'🟥':d.indicator==='medium'?'🟨':'🟩'; tdIndicator.className=d.indicator; let tdAdvice = document.createElement('td'); tdAdvice.textContent=d.advice; tr.appendChild(tdMonth); tr.appendChild(tdIndicator); tr.appendChild(tdAdvice); tbody.appendChild(tr); }); }
+
+productSelect.addEventListener('change', updateTable); categorySelect.addEventListener('change', updateTable); productSelect.value=products[0]; updateTable(); </script>
+
+</body>
+</html>
